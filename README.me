@@ -1,0 +1,34 @@
+# Desarrollo de Java en Docker.
+
+Se crea un contenedor con Java y se enlaza a la carpeta local donde desarrollamos nuestro código.
+
+Copiamos el proyecto en directorio.
+
+Se clona el repositorio con git .
+
+Se edita el pom y añadimos esta dependencia para trabajar con contenedores.
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-devtools</artifactId>
+    <scope>runtime</scope>
+    <optional>true</optional>
+</dependency>
+
+
+docker compose up --build -d // crear contenedor
+docker stop springboot-dev // parar contenedor
+docker ps - ver contenedores 
+docker rm springboot-dev // elimina el contenedor
+docker images // muestra todas las imagenes
+docker rmi -f $(docker images -q)// borra todas las imagenes
+
+actualizar linux en el contenedor para evitar vulnerabilidades.
+docker compose build --no-cache // construir desde cero.
+docker compose up -d // levantar
+docker exec -it springboot-dev trivy image springboot-dev // escanear el contenedor de vulnerabilidades
+
+
+
+ 
+

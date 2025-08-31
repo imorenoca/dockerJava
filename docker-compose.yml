@@ -1,0 +1,12 @@
+
+services:
+  app:
+    build: .
+    container_name: springboot-dev
+    ports:
+      - "8080:8080"
+    volumes:
+      - D:/codigo/java/apiRestDocker:/app   # Carpeta local.
+    environment:
+      - SPRING_DEVTOOLS_RESTART_ENABLE=true
+    restart: always
